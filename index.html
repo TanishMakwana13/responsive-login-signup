@@ -1,1 +1,150 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup | Tanish Makwana</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 35px #2224;
+}
+
+h1 {
+    text-align: center;
+    color: #4f46e5;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    font-weight: bold;
+}
+
+.tabs button {
+    flex: 1;
+    background: #ddd;
+    color: #333;
+}
+
+.tabs button.active {
+    background: #4f46e5;
+    color: white;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.submit {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#message {
+    text-align: center;
+    color: #4f46e5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Welcome!</h1>
+
+    <div class="tabs">
+        <button id="loginTab" class="active"
+        onclick="showForm('login')">Login</button>
+
+        <button id="signupTab"
+        onclick="showForm('signup')">Sign Up</button>
+    </div>
+
+    <form id="form">
+        <input id="name" placeholder="Full Name"
+        style="display:none">
+
+        <input id="email" type="email"
+        placeholder="Email Address" required>
+
+        <input id="password" type="password"
+        placeholder="Password (min 6 characters)"
+        minlength="6" required>
+
+        <button class="submit" type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let mode = "login";
+
+function showForm(type) {
+    mode = type;
+
+    document.getElementById("name").style.display =
+        type === "signup" ? "block" : "none";
+
+    document.querySelector(".submit").textContent =
+        type === "signup" ? "Create Account" : "Login";
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", type === "login");
+
+    document.getElementById("signupTab")
+        .classList.toggle("active", type === "signup");
+
+    document.getElementById("message").textContent = "";
+}
+
+document.getElementById("form").addEventListener("submit",
+function(e) {
+    e.preventDefault();
+
+    document.getElementById("message").textContent =
+        mode === "signup"
+        ? "Signup demo successful!"
+        : "Login demo successful!";
+});
+</script>
+
+</body>
+</html>
+
