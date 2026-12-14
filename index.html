@@ -2,149 +2,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login & Signup | Tanish Makwana</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #4f46e5, #9333ea);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    width: 100%;
-    max-width: 380px;
-    box-shadow: 0 10px 35px #2224;
-}
-
-h1 {
-    text-align: center;
-    color: #4f46e5;
-}
-
-.tabs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    padding: 12px;
-    border-radius: 8px;
-    background: #4f46e5;
-    color: white;
-    font-weight: bold;
-}
-
-.tabs button {
-    flex: 1;
-    background: #ddd;
-    color: #333;
-}
-
-.tabs button.active {
-    background: #4f46e5;
-    color: white;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
-.submit {
-    width: 100%;
-    margin-top: 12px;
-}
-
-#message {
-    text-align: center;
-    color: #4f46e5;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaAuth | Login & Signup</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="card">
-    <h1>Welcome!</h1>
+  <main class="auth-container">
 
-    <div class="tabs">
-        <button id="loginTab" class="active"
-        onclick="showForm('login')">Login</button>
+    <section class="auth-card">
 
-        <button id="signupTab"
-        onclick="showForm('signup')">Sign Up</button>
-    </div>
+      <div class="brand-mark">N</div>
 
-    <form id="form">
-        <input id="name" placeholder="Full Name"
-        style="display:none">
+      <h1 id="heading">Welcome Back</h1>
+      <p class="subtitle">Login to continue to your account</p>
 
-        <input id="email" type="email"
-        placeholder="Email Address" required>
+      <div class="tabs">
+        <button type="button" class="tab active" id="loginTab">
+          Login
+        </button>
 
-        <input id="password" type="password"
-        placeholder="Password (min 6 characters)"
-        minlength="6" required>
+        <button type="button" class="tab" id="signupTab">
+          Sign Up
+        </button>
+      </div>
 
-        <button class="submit" type="submit">Login</button>
-    </form>
+      <form id="authForm">
 
-    <p id="message"></p>
-</div>
+        <div class="form-group hidden" id="nameGroup">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          >
+        </div>
 
-<script>
-let mode = "login";
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+        </div>
 
-function showForm(type) {
-    mode = type;
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            minlength="6"
+            autocomplete="current-password"
+            required
+          >
+        </div>
 
-    document.getElementById("name").style.display =
-        type === "signup" ? "block" : "none";
+        <div class="form-options" id="loginOptions">
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            Remember me
+          </label>
 
-    document.querySelector(".submit").textContent =
-        type === "signup" ? "Create Account" : "Login";
+          <a href="#" id="forgotPassword">Forgot password?</a>
+        </div>
 
-    document.getElementById("loginTab")
-        .classList.toggle("active", type === "login");
+        <button type="submit" id="submitBtn">
+          Login
+        </button>
 
-    document.getElementById("signupTab")
-        .classList.toggle("active", type === "signup");
+        <p id="message" role="status"></p>
 
-    document.getElementById("message").textContent = "";
-}
+      </form>
 
-document.getElementById("form").addEventListener("submit",
-function(e) {
-    e.preventDefault();
+      <div class="divider">
+        <span>OR</span>
+      </div>
 
-    document.getElementById("message").textContent =
-        mode === "signup"
-        ? "Signup demo successful!"
-        : "Login demo successful!";
-});
-</script>
+      <p class="bottom-text">
+        Secure and simple account interface
+      </p>
+
+      <p class="demo-note">
+        Frontend Demo • HTML CSS JavaScript
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 
 </body>
 </html>
-
