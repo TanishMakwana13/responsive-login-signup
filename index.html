@@ -4,99 +4,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaAuth | Login & Signup</title>
+  <title>NovaAuth | Secure Demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="auth-container">
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
 
-    <section class="auth-card">
+  <header class="topbar">
+    <div class="logo">Nova<span>Auth</span></div>
+    <button id="themeToggle" class="theme-btn" type="button">☀️ Light</button>
+  </header>
 
-      <div class="brand-mark">N</div>
+  <main class="container">
+    <section class="auth-card" id="authCard">
 
-      <h1 id="heading">Welcome Back</h1>
-      <p class="subtitle">Login to continue to your account</p>
+      <div class="card-heading">
+        <div class="logo-icon">N</div>
+        <h1 id="heading">Welcome Back</h1>
+        <p id="subheading">Login to access your account</p>
+      </div>
 
       <div class="tabs">
-        <button type="button" class="tab active" id="loginTab">
-          Login
-        </button>
-
-        <button type="button" class="tab" id="signupTab">
-          Sign Up
-        </button>
+        <button id="loginTab" class="tab active" type="button">Login</button>
+        <button id="signupTab" class="tab" type="button">Sign Up</button>
       </div>
 
-      <form id="authForm">
+      <form id="authForm" novalidate>
 
-        <div class="form-group hidden" id="nameGroup">
-          <label for="fullName">Full Name</label>
-          <input
-            type="text"
-            id="fullName"
-            placeholder="Enter your full name"
-            autocomplete="name"
-          >
+        <div class="field" id="nameField" hidden>
+          <label for="name">Full Name</label>
+          <input id="name" type="text" placeholder="Enter your name" autocomplete="name">
+          <small class="error" id="nameError"></small>
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            autocomplete="email"
-            required
-          >
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+          <small class="error" id="emailError"></small>
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label for="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter password"
-            minlength="6"
-            autocomplete="current-password"
-            required
-          >
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+            <button id="showPassword" type="button" class="eye-btn">Show</button>
+          </div>
+          <div id="strengthBox" class="strength-box" hidden>
+            <div class="strength-track">
+              <div id="strengthBar"></div>
+            </div>
+            <small id="strengthText">Password strength</small>
+          </div>
+          <small class="error" id="passwordError"></small>
         </div>
 
-        <div class="form-options" id="loginOptions">
+        <div class="field" id="confirmField" hidden>
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" type="password" placeholder="Repeat password" autocomplete="new-password">
+          <small class="error" id="confirmError"></small>
+        </div>
+
+        <div class="form-options">
           <label class="remember">
-            <input type="checkbox" id="remember">
+            <input id="remember" type="checkbox">
             Remember me
           </label>
-
-          <a href="#" id="forgotPassword">Forgot password?</a>
+          <button id="forgotBtn" class="text-btn" type="button">Forgot password?</button>
         </div>
 
-        <button type="submit" id="submitBtn">
-          Login
+        <button id="submitBtn" class="submit-btn" type="submit">
+          Login to Account
         </button>
 
-        <p id="message" role="status"></p>
-
+        <div id="message" class="message" role="status"></div>
       </form>
 
-      <div class="divider">
-        <span>OR</span>
-      </div>
-
-      <p class="bottom-text">
-        Secure and simple account interface
+      <p class="switch-text">
+        <span id="switchLabel">Don't have an account?</span>
+        <button id="switchBtn" class="text-btn" type="button">Sign Up</button>
       </p>
 
       <p class="demo-note">
-        Frontend Demo • HTML CSS JavaScript
+        Frontend demo only · Do not use real passwords
       </p>
-
     </section>
 
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dashboard-icon">✓</div>
+      <h1>Welcome, <span id="userName"></span>!</h1>
+      <p>You have successfully logged in to NovaAuth demo.</p>
+      <div class="dashboard-info">
+        <span>Account Email</span>
+        <strong id="userEmail"></strong>
+      </div>
+      <button id="logoutBtn" class="submit-btn" type="button">Logout</button>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <footer>© 2026 NovaAuth · Responsive Authentication UI</footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
