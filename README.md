@@ -1,32 +1,47 @@
 
-# Responsive Login & Signup Page
+# NovaAuth - Advanced Login & Signup UI
 
-A modern and responsive Login and Signup interface built using HTML, CSS, and JavaScript.
+A modern responsive authentication frontend built using HTML, CSS, and JavaScript.
 
 ## Features
 
-- Responsive design
-- Login and Signup toggle
-- Modern UI design
-- Form validation
-- Email and password input
-- Mobile-friendly layout
+- Responsive Login and Signup
+- Show and Hide Password
+- Password Strength Indicator
+- Confirm Password Validation
+- Email Validation
+- Dark and Light Mode
+- Remember Me Demo
+- Forgot Password Demo
+- LocalStorage Demo Account
+- Login Dashboard
+- Logout Functionality
+- Animated Gradient Background
+- Mobile Friendly Design
 
-## Technologies Used
+## Technologies
 
 - HTML5
 - CSS3
 - JavaScript
+- LocalStorage
+- SessionStorage
 
-## Project Preview
+## Project Files
 
-This project demonstrates a frontend authentication interface with a clean and user-friendly design.
+- index.html
+- style.css
+- script.js
+- README.md
 
-## Note
+## How to Run
 
-This is a frontend demo project. Backend authentication and database integration are not included.
+Open index.html in your browser.
 
-## Author
+## Demo
 
-Tanish Makwana
+This is a frontend-only authentication project.
 
+Real authentication requires a backend server and database.
+
+Do not use real passwords with this demo.
